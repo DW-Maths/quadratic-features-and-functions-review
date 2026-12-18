@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quadratics Review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&family=Nunito:wght@800&display=swap">
 <style>
 /* Layout: exercise-book page on graph paper (matches the Venn, Tree and Bivariate tasks); one part per screen with a sticky progress strip. */
 :root{
@@ -343,6 +343,34 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
 /* upright phone: a long name wraps rather than being cut short */
 @media (max-width:560px){.who{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}}
 </style>
+<style>
+.rcalc,.rcalc-btn{--rc-line:var(--accent,#2350b8);--rc-text:var(--ink,#1b2333);--rc-panel:var(--paper,#f6f8fc);--rc-key:var(--surface,#fff);--rc-op:var(--accent-soft,#e3eafb);color:var(--rc-text);font-family:Nunito,system-ui,sans-serif}
+.rcalc *,.rcalc-btn{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.rcalc-btn{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:50%;width:62px;height:62px;padding:0;font-size:1.6rem;line-height:1;background:var(--rc-op);border:2.5px solid var(--rc-line);box-shadow:3px 3px 0 var(--rc-line);cursor:pointer}
+.rcalc{position:fixed;right:18px;bottom:92px;z-index:40;box-sizing:border-box;background:var(--rc-panel);border:2.5px solid var(--rc-line);border-radius:16px;padding:12px;width:250px;box-shadow:5px 5px 0 var(--rc-line);display:none}
+.rcalc.open{display:block}
+.rcalc-btn[hidden],.rcalc[hidden]{display:none}
+.rcalc-disp{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;font-weight:800;font-size:1.3rem;line-height:1.15;text-align:right;padding:2px 8px;border:2px solid var(--rc-line);border-radius:10px;min-height:50px;max-height:112px;overflow:auto;overflow-wrap:anywhere;margin-bottom:8px;background:var(--rc-key);cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.rcalc-disp.msg{font-size:1rem}
+.rcalc-fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;font-size:1.05rem;line-height:1.1;margin:0 3px}
+.rcalc-fr>span{padding:0 4px;min-width:1.1em;min-height:1.1em}
+.rcalc-fr>span:first-child{border-bottom:2px solid var(--rc-line)}
+.rcalc-fr>span.cur{background:var(--rc-op);border-radius:4px}
+.rcalc-fr>span:first-child.cur{border-radius:4px 4px 0 0}
+.rcalc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rcalc-keys button{height:50px;padding:0;border-radius:10px;border:2px solid var(--rc-line);background:var(--rc-key);color:var(--rc-text);font:800 1rem Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.rcalc-keys button.op{background:var(--rc-op)}
+.rcalc-keys button.eq{grid-column:span 3;background:var(--rc-line);color:var(--rc-key)}
+.rcalc-keys button:active{filter:brightness(.88)}
+.rcalc button:focus-visible,.rcalc-btn:focus-visible{outline:3px solid var(--rc-text);outline-offset:2px}
+.rcalc-ico{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.rcalc-ico i{display:block;width:10px;height:10px;border:2px solid var(--rc-line);border-radius:2px}
+.rcalc-ico b{display:block;width:20px;height:2.5px;background:var(--rc-text)}
+@media (max-height:640px){.rcalc{bottom:10px;right:88px;width:230px;padding:8px}.rcalc-disp{margin-bottom:6px;min-height:44px}.rcalc-keys{gap:4px}.rcalc-keys button{height:44px}}
+@media (max-height:420px){.rcalc-keys button{height:38px}}
+@media print{.rcalc,.rcalc-btn{display:none!important}}
+</style>
+<style>#partNav{padding-bottom:90px}</style>
 </head>
 <body>
 
@@ -370,7 +398,7 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
       <p class="muted">About 15 minutes. There are six short parts. At the end of each part, press <b>Check answers</b> and read the feedback before you move on.</p>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>Your details</h2><p class="muted">Type your name so your teacher gets your results. If someone in your class has the same first name, add the first letter of your surname (e.g. Ava R).</p></div>
+      <div class="panel-head"><h2>Your details</h2><p class="muted">Type your name so your teacher gets your results. If someone in your class has the same first name, add your surname initial, e.g. Sam B.</p></div>
       <form class="form" id="nameForm" autocomplete="off">
         <div class="field"><label for="fn">First name</label><input id="fn" required maxlength="40"></div>
         <div class="class-tag" id="classTag" hidden>Class: <span id="classShow"></span></div>
@@ -382,6 +410,7 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
         <div class="key"><b>Two answers.</b> When a question has two solutions, you can write them in either order.</div>
         <div class="key"><b>Plotting.</b> Tap or click the graph to plot a point. It snaps to the nearest grid position. Tap a point again to remove it.</div>
         <div class="key"><b>Choosing.</b> Tap a button to choose an answer. Tap a different button to change your mind.</div>
+        <div class="key"><b>Calculator.</b> Tap 🧮 in the bottom corner to open a calculator. Tap it again to hide it.</div>
       </div>
       <p class="t-warn" id="doneMsg" role="alert" hidden>You have already submitted this task on this device. If you need another go, ask your teacher.</p>
       <div class="nav"><span></span><button class="btn primary" id="startBtn" disabled>Start the task</button></div>
@@ -468,6 +497,143 @@ td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
   </section>
 </main>
 
+<button class="rcalc-btn" id="rcalcBtn" type="button" aria-label="Calculator" aria-expanded="false" aria-controls="rcalc" title="Calculator" hidden>🧮</button>
+<div class="rcalc" id="rcalc" role="dialog" aria-label="Calculator"><div class="rcalc-disp" id="rcalcDisp" role="status">0</div><div class="rcalc-keys" id="rcalcKeys"></div></div>
+
+<script>
+const Calc = (() => {
+  // Exact fractions throughout (BigInt), so 0.1 + 0.2 = 0.3 and thirds stay thirds. No eval.
+  const gcd = (a, b) => { a = a < 0n ? -a : a; while (b) [a, b] = [b, a % b]; return a; };
+  const R = (n, d) => { if (d === 0n) throw 0; if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; };
+  const num = s => { if (!/\d/.test(s)) throw 0; const [a, b = ""] = s.split("."); return R(BigInt((a || "0") + b), 10n ** BigInt(b.length)); };
+  const tidy = s => s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+  // Decimal text: up to 10 significant figures, whole numbers in full up to 12 digits.
+  function dec(v) {
+    const neg = v.n < 0n, n = neg ? -v.n : v.n, d = v.d, sign = neg ? "−" : "";
+    if (n === 0n) return "0";
+    const L = String(n / d).length, whole = n / d;
+    if (d === 1n && L <= 12) return sign + whole;
+    let e = whole ? L - 1 : -1; if (!whole) { let x = n * 10n; while (x / d === 0n) { x *= 10n; e--; } }
+    const k = 9 - e; // decimal places that give 10 significant figures
+    const q = k >= 0 ? (2n * n * 10n ** BigInt(k) + d) / (2n * d) : (2n * n + d * 10n ** BigInt(-k)) / (2n * d * 10n ** BigInt(-k));
+    let s = String(q); if (s.length > 10) { e++; s = s.slice(0, 10); }
+    if (e > 11 || e < -8) return sign + tidy(s[0] + "." + s.slice(1)) + " × 10^" + e;
+    if (e >= 9) return sign + s + "0".repeat(e - 9);
+    return sign + tidy(e >= 0 ? s.slice(0, e + 1) + "." + s.slice(e + 1) : "0." + "0".repeat(-e - 1) + s);
+  }
+  const canFrac = v => v.d !== 1n && String(v.n).replace("-", "").length <= 6 && String(v.d).length <= 6;
+  // The calculation is a list: {s:"12.5"} number, {o:"+"} sign or bracket, {f:["3","4"],c:0|1} fraction being typed, {v,fr} a worked-out value
+  let T = [], res = null, err = false;
+  const last = () => T[T.length - 1];
+  const value = t => t.s !== undefined ? num(t.s) : t.f ? (a => R(a[0].n * a[1].d, a[0].d * a[1].n))(t.f.map(num)) : t.v;
+  function evaluate(list) {
+    let i = 0; const is = o => list[i] && list[i].o === o;
+    const atom = () => {
+      if (is("(")) { i++; const v = sum(); if (!is(")")) throw 0; i++; return v; }
+      const t = list[i++]; if (!t || t.o) throw 0; return value(t);
+    };
+    const unary = () => { if (is("−")) { i++; const v = unary(); return R(-v.n, v.d); } if (is("+")) { i++; return unary(); } return atom(); };
+    const product = () => {
+      let a = unary();
+      for (;;) {
+        if (is("÷")) { i++; const b = unary(); a = R(a.n * b.d, a.d * b.n); }
+        else if (is("×")) { i++; const b = unary(); a = R(a.n * b.n, a.d * b.d); }
+        else if (list[i] && (!list[i].o || is("("))) { const b = atom(); a = R(a.n * b.n, a.d * b.d); } // 2(3 + 4)
+        else return a;
+      }
+    };
+    const sum = () => { let a = product(); while (is("+") || is("−")) { const s = list[i++].o === "+" ? 1n : -1n, b = product(); a = R(a.n * b.d + s * b.n * a.d, a.d * b.d); } return a; };
+    const v = sum(); if (i < list.length) throw 0; return v;
+  }
+  function percent() { // always just converts to a decimal: 25 → 0.25
+    const conv = v => { const p = R(v.n, v.d * 100n); return { v: p, fr: false }; };
+    if (res) { res = conv(res.v); return; }
+    const t = last(); if (!t) return;
+    try {
+      if (t.o === ")") {
+        let d = 0, j = T.length - 1; for (; j >= 0; j--) { if (T[j].o === ")") d++; if (T[j].o === "(" && --d === 0) break; }
+        if (j >= 0) { const v = conv(evaluate(T.slice(j))); T.splice(j, T.length - j, v); }
+      } else if (!t.o) T[T.length - 1] = conv(value(t));
+    } catch (e) {}
+  }
+  function press(k) {
+    if (err) { err = false; if (k === "⌫") return draw(); if (k !== "C") T = []; }
+    if (k === "C") { T = []; res = null; }
+    else if (k === "⌫") {
+      if (res) res = null; // back to the calculation, to fix it
+      else { const t = last();
+        if (t && t.f) { if (t.f[t.c]) t.f[t.c] = t.f[t.c].slice(0, -1); else if (t.c) t.c = 0; else T.pop(); if (last() === t && t.c === 0 && !t.f[0] && !t.f[1]) T.pop(); }
+        else if (t && t.s !== undefined && t.s.length > 1) t.s = t.s.slice(0, -1);
+        else T.pop(); }
+    }
+    else if (k === "=") { if (!T.length || res) return; try { const v = evaluate(T); res = { v, fr: T.some(t => t.f || t.fr) && canFrac(v) }; } catch (e) { err = true; } }
+    else if (k === "%") percent();
+    else if (k === "frac") {
+      if (res) { if (canFrac(res.v)) res.fr = !res.fr; }
+      else { const t = last();
+        if (t && t.f) { if (t.f[0] && t.f[1]) t.c = 1 - t.c; else if (t.f[0]) t.c = 1; }
+        else if (t && t.s !== undefined) T[T.length - 1] = { f: [t.s, ""], c: 1 };
+        else if (!t || !t.v) T.push({ f: ["", ""], c: 0 }); }
+    }
+    else if ("0123456789.".includes(k)) {
+      if (res) { T = []; res = null; }
+      let t = last(); if (!t || t.o) T.push(t = { s: "" }); else if (t.v) return draw(); // a converted or carried value needs + − × ÷ next
+      const s = t.f ? t.f[t.c] : t.s;
+      if ((k === "." && s.includes(".")) || s.replace(".", "").length >= 12) return draw();
+      const x = s === "0" && k !== "." ? k : s === "" && k === "." ? "0." : s + k;
+      if (t.f) t.f[t.c] = x; else t.s = x;
+    }
+    else { // + − × ÷ ( )
+      if (res) { T = k === "(" || k === ")" ? [] : [{ v: res.v, fr: res.fr }]; res = null; }
+      const t = last(); if (t && t.f && !t.f[1]) return draw(); // finish the fraction first
+      T.push({ o: k });
+    }
+    draw();
+  }
+  const el = (cls, text) => { const e = document.createElement("span"); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const frac = (a, b, c) => { const f = el("rcalc-fr"); f.append(el(c === 0 ? "cur" : "", a), el(c === 1 ? "cur" : "", b)); f.setAttribute("role", "img"); f.setAttribute("aria-label", (a || "blank") + " over " + (b || "blank")); return f; };
+  function showVal(t) {
+    if (!t.fr) { const s = dec(t.v), m = s.split("^"), e = el("", m[0]); if (m[1]) { const p = document.createElement("sup"); p.textContent = m[1].replace("-", "−"); e.append(p); } return [e]; }
+    const neg = t.v.n < 0n; return [...(neg ? [el("", "−")] : []), frac(String(neg ? -t.v.n : t.v.n), String(t.v.d))];
+  }
+  const $ = id => document.getElementById(id), box = $("rcalc"), btn = $("rcalcBtn"), disp = $("rcalcDisp"), keys = $("rcalcKeys");
+  function draw() {
+    disp.className = "rcalc-disp" + (err ? " msg" : "");
+    if (err) { disp.textContent = "Can't work that out"; return; }
+    if (res) disp.replaceChildren(...showVal(res));
+    else if (!T.length) disp.textContent = "0";
+    else disp.replaceChildren(...T.flatMap((t, i) => t.f ? [frac(t.f[0], t.f[1], i === T.length - 1 ? t.c : -1)] : t.v ? showVal(t) : [el("", t.s !== undefined ? t.s : t.o)]));
+    disp.scrollTop = disp.scrollHeight;
+  }
+  const KEYS = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "⌫", "+", "C", "%", "(", ")", "frac", "="];
+  const NAMES = { "÷": "divide", "×": "times", "−": "minus", "+": "plus", "⌫": "delete last", C: "clear", "%": "percent to decimal", "(": "open bracket", ")": "close bracket", frac: "fraction", "=": "equals", ".": "decimal point" };
+  KEYS.forEach(k => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; if (NAMES[k]) b.setAttribute("aria-label", NAMES[k]);
+    if (k === "frac") b.innerHTML = '<span class="rcalc-ico"><i></i><b></b><i></i></span>'; else b.textContent = k;
+    b.className = k === "=" ? "eq" : "÷×−+%()frac".includes(k) ? "op" : ""; b.onclick = () => press(k); keys.append(b); });
+  // Opens in the corner; drag it by the number display. It always stays inside the window.
+  let pos = null, drag = null;
+  function place() { if (!pos) { box.style.cssText = ""; return; }
+    pos.x = Math.max(4, Math.min(pos.x, innerWidth - box.offsetWidth - 9)); pos.y = Math.max(4, Math.min(pos.y, innerHeight - box.offsetHeight - 9));
+    box.style.cssText = "left:" + pos.x + "px;top:" + pos.y + "px;right:auto;bottom:auto"; }
+  disp.addEventListener("pointerdown", e => { const r = box.getBoundingClientRect(); drag = { x: e.clientX - r.left, y: e.clientY - r.top }; disp.setPointerCapture(e.pointerId); });
+  disp.addEventListener("pointermove", e => { if (drag) { pos = { x: e.clientX - drag.x, y: e.clientY - drag.y }; place(); } });
+  ["pointerup", "pointercancel"].forEach(n => disp.addEventListener(n, () => drag = null));
+  addEventListener("resize", place);
+  // Keyboard works only after the calculator was the last thing touched, so it never catches typing in an answer box.
+  let active = false; const inside = t => box.contains(t) || btn.contains(t);
+  document.addEventListener("pointerdown", e => { active = inside(e.target); if (active && document.activeElement && !inside(document.activeElement)) document.activeElement.blur(); }, true);
+  document.addEventListener("focusin", e => active = inside(e.target));
+  document.addEventListener("keydown", e => {
+    if (!active || !box.classList.contains("open") || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = { "/": "÷", "*": "×", "-": "−", Enter: "=", Backspace: "⌫", Delete: "C", f: "frac" }[e.key] || e.key;
+    if (e.key === "Escape") { toggle(false); btn.focus(); } else if (KEYS.includes(k)) { e.preventDefault(); press(k); }
+  });
+  function toggle(on) { box.classList.toggle("open", on); btn.setAttribute("aria-expanded", String(box.classList.contains("open"))); place(); }
+  btn.onclick = () => toggle();
+  return { press, clear() { press("C"); }, show(on) { btn.hidden = !on; box.hidden = !on; if (!on) toggle(false); } };
+})();
+</script>
+
 <script>
 /* ---------- Settings ---------- */
 const TASK_SLUG = "quadratic-features-and-functions-review";       // also the GitHub repository name
@@ -503,7 +669,7 @@ function purgeExpired() {
           if (MODE === "teacher") tFbDel(k.slice((TASK_SLUG + ":room:").length));
           if (v && v.cls) gone.push(v.cls);
         }
-      } else if (k.startsWith(TASK_SLUG + ":outbox:") || k.startsWith(TASK_SLUG + ":attempt:")) {
+      } else if (k.startsWith(TASK_SLUG + ":outbox:") || k.startsWith(TASK_SLUG + ":attempt:") || k.startsWith(TASK_SLUG + ":resume:")) {
         const v = store.get(k);
         if (!v || typeof v.savedAt !== "number" || now - v.savedAt > KEEP_MS) localStorage.removeItem(k);
       }
@@ -545,6 +711,14 @@ let TS = null;                 // { room, cls, created, rows: { key: row } }
 let tRetry = 0, tTimer = null, tES = null, tTok = null, tTokExp = 0;
 
 function newRoomCode() { return randCode(6); }
+// Rows saved before one-row-per-name are re-keyed by first name (keeping the most recently updated).
+function byName(v) {
+  if (!v || !v.rows) return v;
+  const out = {};
+  Object.values(v.rows).forEach(r => { const k = nameKey(r.name); const o = out[k];
+    if (!o) out[k] = r; else { const keep = (r.updated || 0) > (o.updated || 0) ? r : o; keep.joined = Math.min(o.joined || 0, r.joined || 0) || keep.joined; out[k] = keep; } });
+  v.rows = out; return v;
+}
 function saveTS() { if (!TS) return; store.set(roomKey(TS.room), TS); store.set(CUR_KEY, TS.room); }
 const nameKey = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
 const pctNum = v => (typeof v === "number" ? Math.round(v * 100) : null);
@@ -584,7 +758,7 @@ function teacherInit() {
   }, 60 * 1000);
   const cur = store.get(CUR_KEY);
   const saved = cur ? store.get(roomKey(cur)) : null;
-  if (saved && saved.room && saved.rows) { TS = saved; showLive(); } else showSetup();
+  if (saved && saved.room && saved.rows) { TS = byName(saved); showLive(); } else showSetup();
 }
 function showSetup() {
   $("t-setup").hidden = false; $("t-live").hidden = true;
@@ -598,13 +772,13 @@ function listSaved() {
   box.appendChild(el("h2", { text: "Your saved classes" }));
   const wrap = el("div", { class: "saved-list" });
   list.forEach(v => {
-    const rows = Object.values(v.rows || {});
+    const rows = Object.values(byName(JSON.parse(JSON.stringify(v))).rows || {});
     const nFin = rows.filter(r => r.finished).length;
     const b = el("button", { type: "button", class: "saved-btn" }, [
       el("b", { text: "Class " + v.cls }),
       el("span", { text: rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished" }),
       el("span", { class: "muted", text: "Started " + dayStr(v.created) + " · " + leftTxt(v) })]);
-    b.addEventListener("click", () => { TS = store.get(roomKey(v.room)) || v; $("expiredMsg").hidden = true; saveTS(); showLive(); });
+    b.addEventListener("click", () => { TS = byName(store.get(roomKey(v.room)) || v); $("expiredMsg").hidden = true; saveTS(); showLive(); });
     wrap.appendChild(b);
   });
   box.appendChild(wrap);
@@ -726,13 +900,19 @@ function onStudentData(conn, d) {
   if (!d || d.type !== "progress" || !TS) return;
   const name = String(d.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
   if (!name) return;
-  // One row per student: matched by device + name + attempt id (kept if the student reloads mid-task).
-  const dev = String(d.device || d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  // One row per student, matched by first name on any device (capitals and extra spaces ignored).
+  // It shows the latest attempt: a newer attempt replaces the old scores as soon as it starts.
   const att = String(d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
-  const key = dev + "|" + nameKey(name) + "|" + att;
+  const attAt = typeof d.attAt === "number" ? d.attAt : 0;
+  const key = nameKey(name);
   const now = Date.now();
   let row = TS.rows[key];
+  if (row && row.att && att && row.att !== att) {
+    if (attAt < (row.attAt || 0)) { try { conn.send({ type: "ack", id: d.id, seq: d.seq }); } catch (e) {} return; } // an older attempt
+    Object.assign(row, { parts: [null, null, null, null, null, null], overall: null, finished: false, endedEarly: false, submittedAt: null });
+  }
   if (!row) row = TS.rows[key] = { name, parts: [null, null, null, null, null, null], overall: null, finished: false, joined: now, submittedAt: null };
+  row.att = att; row.attAt = Math.max(row.attAt || 0, attAt);
   row.name = name;
   (Array.isArray(d.parts) ? d.parts : []).slice(0, 6).forEach((v, i) => { if (typeof v === "number" && v >= 0 && v <= 1) row.parts[i] = v; });
   if (typeof d.overall === "number" && d.overall >= 0 && d.overall <= 1) row.overall = d.overall;
@@ -816,7 +996,7 @@ function renderTable() {
 
 $("dlBtn").addEventListener("click", () => {
   const rows = sortedRows();
-  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const q = v => { let s = String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const header = ["Name", "Class"].concat(PART_NAMES.map((n, i) => "Part " + (i + 1) + " " + n + " (%)"), ["Overall (%)", "Status", "Time submitted"]);
   const lines = [header.map(q).join(",")];
   rows.forEach(r => {
@@ -879,6 +1059,7 @@ const checked = {};
 const isLocked = p => submitted || !!checked[p];
 const Q = [];
 const reg = item => (Q.push(item), item);
+const CHOICES = [], PLOTS = []; // every choice group and plot, in page order, so answers can be saved and restored
 let qn = 0;
 function qBlock(host, text, tag) {
   const n = ++qn;
@@ -952,10 +1133,14 @@ function choice(p, host, opts, ans, mathy) {
     box.appendChild(b); return [b, o];
   });
   host.appendChild(box);
-  return {
+  const api = {
     box, ok: () => v === ans, answered: () => v !== null,
-    annotate() { btns.forEach(([b, val]) => { if (val === ans) b.classList.add("should"); else if (val === v) b.classList.add("wrong"); }); }
+    annotate() { btns.forEach(([b, val]) => { if (val === ans) b.classList.add("should"); else if (val === v) b.classList.add("wrong"); }); },
+    get: () => v,
+    set(x) { if (opts.indexOf(x) < 0) return; v = x; btns.forEach(([bb, vv]) => bb.setAttribute("aria-pressed", vv === v)); }
   };
+  CHOICES.push(api);
+  return api;
 }
 function choiceItem(p, host, opts, ans, fbHost, fbHtml, mathy) {
   const c = choice(p, host, opts, ans, mathy);
@@ -1030,6 +1215,10 @@ function plotWidget(p, host, cfg) {
     status.textContent = msg || `Points plotted: ${st.pts.length} of ${cfg.target.length}`;
   }
   render();
+  PLOTS.push({
+    get: () => st.pts.map(q => [q[0], q[1]]),
+    set(a) { if (!Array.isArray(a)) return; st.pts = a.filter(q => Array.isArray(q) && isFinite(q[0]) && isFinite(q[1])).slice(0, cfg.target.length).map(q => [+q[0], +q[1]]); render(); }
+  });
   return reg({ part: p, max: cfg.target.length,
     mark: () => st.pts.filter(isTarget).length,
     answered: () => st.pts.length === cfg.target.length,
@@ -1357,6 +1546,7 @@ function showScreen(name) {
   cur = name;
   $("partNav").hidden = !isPart(name);
   if (name === "review") buildReview();
+  Calc.show(MODE === "student" && isPart(name) && !submitted);
   updateNav(); window.scrollTo(0, 0);
 }
 function updateNav() {
@@ -1370,7 +1560,7 @@ function updateNav() {
   $("navHint").classList.toggle("warn", !checked[p] && miss > 0);
   $("nextBtn").disabled = !checked[p];
   $("nextBtn").textContent = endedEarly ? (ALL_PARTS.some(q => q > p && checked[q]) ? "Next part" : "Back to my scores") : p === NP ? "Go to submit page" : "Next part";
-  $("navHint").textContent = checked[p] ? "" : miss ? `You missed ${miss} answer${miss > 1 ? "s" : ""}. Fill in the orange ${miss > 1 ? "boxes" : "box"}, then press Check answers again.` : done ? "Press Check answers to see how you went." : "Answer every question in this part, then press Check answers.";
+  $("navHint").textContent = checked[p] ? "" : miss ? "You missed some answers. Fill in the boxes flashing orange, then press Check answers again." : done ? "Press Check answers to see how you went." : "Answer every question in this part, then press Check answers.";
 }
 function renderSteps() {
   const st = $("steps"); st.replaceChildren();
@@ -1411,6 +1601,15 @@ $("checkBtn").addEventListener("click", () => {
   const blanks = partItems(p).flatMap(q => q.answered() || !q.blanks ? [] : q.blanks());
   if (blanks.length) { flagMissing(blanks); return; }
   if (!partItems(p).every(q => q.answered())) return;
+  markPart(p);
+  updateNav();
+  saveResume();
+  sendLive(); // this part's score goes to the teacher's screen
+  const firstFb = $("s-" + p).querySelector(".fb");
+  (firstFb || $("res-" + p)).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+});
+// Locks a part, marks it and shows its score (used by Check answers and when a refreshed page is restored).
+function markPart(p) {
   checked[p] = true;
   $("s-" + p).querySelectorAll("input.box").forEach(i => i.readOnly = true);
   $("s-" + p).querySelectorAll("select").forEach(s => s.disabled = true);
@@ -1421,11 +1620,7 @@ $("checkBtn").addEventListener("click", () => {
   r.className = "part-result " + (s === m ? "good" : "mixed");
   r.innerHTML = `<strong>Part ${p}: ${s}/${m} (${pct(s, m)})</strong><span>${s === m ? "All correct. Well done!" : "Read the feedback in the red boxes above, then go to the next part."}</span>`;
   r.hidden = false;
-  updateNav();
-  sendLive(); // this part's score goes to the teacher's screen
-  const firstFb = $("s-" + p).querySelector(".fb");
-  (firstFb || r).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-});
+}
 
 /* ---------- Start ---------- */
 const studentClass = () => LINK_CLASS || $("cl").value.trim();
@@ -1446,9 +1641,11 @@ $("startBtn").addEventListener("click", () => {
   if (alreadyDone()) { $("doneMsg").hidden = false; return; }
   started = true; startTime = Date.now();
   beginAttempt();
+  const back = restoreResume(); // same first name on this device: answers, checked parts, part and timer come back
   $("who").textContent = $("fn").value.trim() + " · " + studentClass();
   ["fn", "cl"].forEach(id => $(id).disabled = true);
-  $("top").hidden = false; $("endBtn").hidden = false; showScreen("1"); tick(); setInterval(tick, 1000);
+  $("top").hidden = false; $("endBtn").hidden = false; showScreen(back || "1"); tick(); setInterval(tick, 1000);
+  saveResume();
   sendLive(); // name goes to the teacher's screen
 });
 function elapsed() { const s = Math.floor(((submitted ? endTime : Date.now()) - startTime) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
@@ -1463,9 +1660,13 @@ window.addEventListener("beforeunload", e => {
 });
 
 /* ---------- Scores + submit ---------- */
-// Overall = total marks earned ÷ marks available. Ending early: only checked parts count; parts never checked are "not done".
-const countedParts = () => ALL_PARTS.filter(p => !endedEarly || checked[p]);
-function totals() { let s = 0, m = 0; countedParts().forEach(p => { const [a, b] = partScore(p); s += a; m += b; }); return [s, m]; }
+// Overall = the average of the part percentages, so every part counts equally (unrounded, then rounded for display).
+// Ending early: only checked parts count; parts never checked are "not done". None checked: Overall is "not done".
+function overallFrac() {
+  const ps = ALL_PARTS.filter(p => checked[p]);
+  if (!ps.length || (!endedEarly && !allChecked())) return null;
+  return ps.reduce((a, p) => { const [s, m] = partScore(p); return a + s / m; }, 0) / ps.length;
+}
 function buildReview() {
   const t = $("scoreTable"); t.replaceChildren();
   t.appendChild(el("tr", {}, [el("th", { text: "Part" }), el("th", { text: "Score", style: "text-align:right" }), el("th", { text: "Percent", style: "text-align:right" })]));
@@ -1474,8 +1675,8 @@ function buildReview() {
     const [s, m] = partScore(p);
     t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PARTS[p - 1].name }), el("td", { class: "n", text: s + "/" + m }), el("td", { class: "n", text: pct(s, m) })]));
   }
-  const [s, m] = totals();
-  t.appendChild(el("tr", { class: "total" }, [el("td", { text: "Total" }), el("td", { class: "n", text: m ? s + "/" + m : "not done" }), el("td", { class: "n", text: m ? pct(s, m) : "not done" })]));
+  const o = overallFrac();
+  t.appendChild(el("tr", { class: "total" }, [el("td", { text: "Overall" }), el("td", { class: "n", text: "" }), el("td", { class: "n", text: o === null ? "not done" : Math.round(o * 100) + "%" })]));
 }
 $("submitBtn").addEventListener("click", () => {
   if (submitted || !allChecked()) return;
@@ -1484,6 +1685,7 @@ $("submitBtn").addEventListener("click", () => {
   $("revEyebrow").textContent = "Submitted"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
   $("revSub").textContent = "Time taken: " + elapsed() + ". You can tap a part number at the top to look back at your feedback.";
   $("endBtn").hidden = true; $("endConfirm").hidden = true;
+  Calc.show(false);
   sendLive(); finishAttempt();
 });
 
@@ -1514,7 +1716,7 @@ $("endYes").addEventListener("click", () => {
    ===================================================================== */
 const OUTBOX = TASK_SLUG + ":outbox:" + ROOM;
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-let attemptId = newId();
+let attemptId = newId(), attemptAt = Date.now();
 const DEVICE_KEY = TASK_SLUG + ":device";
 const deviceId = (() => { const d = store.get(DEVICE_KEY); if (typeof d === "string" && /^[A-Z2-9]{10}$/.test(d)) return d; const n = randCode(10); store.set(DEVICE_KEY, n); return n; })();
 
@@ -1525,13 +1727,58 @@ const ATTEMPT_KEY = TASK_SLUG + ":attempt:" + ROOM;
 function alreadyDone() { const a = store.get(ATTEMPT_KEY); return !!(a && a.done && a.name === nameKey($("fn").value)); }
 function beginAttempt() {
   const nk = nameKey($("fn").value), a = store.get(ATTEMPT_KEY);
-  attemptId = a && !a.done && a.name === nk && typeof a.id === "string" ? a.id : newId();
+  const same = a && !a.done && a.name === nk && typeof a.id === "string";
+  attemptId = same ? a.id : newId();
+  attemptAt = same && typeof a.at === "number" ? a.at : Date.now();
   seq = 0;
-  store.set(ATTEMPT_KEY, { id: attemptId, name: nk, done: false, savedAt: Date.now() });
+  if (!same) store.del(RESUME_KEY);
+  store.set(ATTEMPT_KEY, { id: attemptId, at: attemptAt, name: nk, done: false, savedAt: Date.now() });
 }
 function finishAttempt() {
-  store.set(ATTEMPT_KEY, { id: attemptId, name: nameKey($("fn").value), done: true, savedAt: Date.now() });
+  store.set(ATTEMPT_KEY, { id: attemptId, at: attemptAt, name: nameKey($("fn").value), done: true, savedAt: Date.now() });
+  store.del(RESUME_KEY);
 }
+
+/* ---------- Carry on after a refresh or accidental close ----------
+   Saved on this device only: typed answers, dropdowns, chosen buttons, plotted points, checked parts,
+   the current part and the active time (time away isn't counted). */
+const RESUME_KEY = TASK_SLUG + ":resume:" + ROOM;
+function saveResume() {
+  if (MODE !== "student" || !started || submitted) return;
+  const host = $("partHost");
+  store.set(RESUME_KEY, {
+    id: attemptId, name: nameKey($("fn").value), cur,
+    checked: ALL_PARTS.filter(p => checked[p]),
+    inputs: [...host.querySelectorAll("input.box")].map(i => i.value),
+    selects: [...host.querySelectorAll("select")].map(s => s.value),
+    choices: CHOICES.map(c => c.get()),
+    plots: PLOTS.map(w => w.get()),
+    active: Date.now() - startTime, savedAt: Date.now()
+  });
+}
+function restoreResume() {
+  const r = store.get(RESUME_KEY);
+  if (!r || r.id !== attemptId || r.name !== nameKey($("fn").value)) return null;
+  const host = $("partHost");
+  const ins = [...host.querySelectorAll("input.box")];
+  (r.inputs || []).forEach((v, i) => { if (ins[i] && typeof v === "string") ins[i].value = v.slice(0, 60); });
+  const ss = [...host.querySelectorAll("select")];
+  (r.selects || []).forEach((v, i) => { if (ss[i] && [...ss[i].options].some(o => o.value === v)) ss[i].value = v; });
+  (r.choices || []).forEach((v, i) => { if (CHOICES[i] && v !== null) CHOICES[i].set(v); });
+  (r.plots || []).forEach((v, i) => { if (PLOTS[i]) PLOTS[i].set(v); });
+  (r.checked || []).forEach(p => { if (ALL_PARTS.includes(p) && !checked[p] && partItems(p).every(q => q.answered())) markPart(p); });
+  if (typeof r.active === "number" && r.active >= 0 && r.active < KEEP_MS) startTime = Date.now() - r.active;
+  if (r.cur === "review" && allChecked()) return "review";
+  const c = +r.cur;
+  if (c >= 1 && c <= NP && (checked[c] || c === frontier())) return String(c);
+  return frontier() <= NP ? String(frontier()) : "review";
+}
+document.addEventListener("input", () => saveResume());
+document.addEventListener("change", () => saveResume());
+document.addEventListener("click", () => setTimeout(saveResume, 0));
+setInterval(saveResume, 5000);
+window.addEventListener("pagehide", saveResume);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveResume(); });
 let seq = 0, stBusy = false, lastPostFailed = false;
 const sentAt = {};
 
@@ -1539,8 +1786,8 @@ function progressPayload() {
   const r4 = x => Math.round(x * 10000) / 10000;
   const parts = [1, 2, 3, 4, 5, 6].map(p => { if (!checked[p]) return null; const [s, m] = partScore(p); return r4(s / m); });
   let overall = null;
-  if (submitted) { const [s, m] = totals(); overall = m ? r4(s / m) : null; }
-  return { type: "progress", room: ROOM, id: attemptId, device: deviceId, seq: ++seq, name: $("fn").value.trim(), cls: studentClass(), parts, overall, finished: submitted, endedEarly, submittedAt: submitted ? endTime : null, acked: false };
+  if (submitted) { const o = overallFrac(); overall = o === null ? null : r4(o); }
+  return { type: "progress", room: ROOM, id: attemptId, device: deviceId, seq: ++seq, name: $("fn").value.trim(), cls: studentClass(), parts, overall, attAt: attemptAt, finished: submitted, endedEarly, submittedAt: submitted ? endTime : null, acked: false };
 }
 // The outbox holds the latest update of every student on this device (e.g. a shared laptop), so nothing unsent is lost.
 let outboxMem = null; // copy in memory in case browser storage is blocked
